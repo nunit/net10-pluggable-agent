@@ -4,7 +4,6 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Reflection;
-using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
 using NUnit.Common;
@@ -15,7 +14,7 @@ namespace NUnit.Engine.Agents
 {
     [Extension(Description = "Pluggable agent running tests under .NET 10.0", ExtensibilityVersion = "4.0.0")]
     [ExtensionProperty("AgentType", "LocalProcess")]
-    [ExtensionProperty("TargetFramework", ".NETCoreApp,Version=10.0")]
+    [ExtensionProperty("TargetFramework", ".NETCoreApp,Version=v10.0")]
     public class Net10AgentLauncher : IAgentLauncher
     {
         private static readonly string LAUNCHER_DIR = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? string.Empty;
@@ -59,7 +58,6 @@ namespace NUnit.Engine.Agents
             // Get target runtime from package
             string runtimeSetting = package.Settings.GetValueOrDefault(SettingDefinitions.TargetFrameworkName);
             var targetRuntime = new FrameworkName(runtimeSetting);
-            bool runAsX86 = package.Settings.GetValueOrDefault(SettingDefinitions.RunAsX86);
 
             return targetRuntime.Identifier == RUNTIME_IDENTIFIER && targetRuntime.Version.Major <= RUNTIME_VERSION.Major;
         }
@@ -82,7 +80,7 @@ namespace NUnit.Engine.Agents
             bool runAsX86 = settings.GetValueOrDefault(SettingDefinitions.RunAsX86);
             bool debugTests = settings.GetValueOrDefault(SettingDefinitions.DebugTests);
             bool debugAgent = settings.GetValueOrDefault(SettingDefinitions.DebugAgent);
-            string traceLevel = settings.GetValueOrDefault(SettingDefinitions.InternalTraceLevel);
+            string traceLevel = settings.GetValueOrDefault(SettingDefinitions.InternalTraceLevel) ?? "Warning";
             bool loadUserProfile = settings.GetValueOrDefault(SettingDefinitions.LoadUserProfile);
             string workDirectory = settings.GetValueOrDefault(SettingDefinitions.WorkDirectory);
 
