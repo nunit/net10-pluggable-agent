@@ -1,0 +1,3 @@
+# The only extension in this folder is the in-process agent.
+# This file stops the engine from opening the other DLLs here.
+nunit-agent-net10.dll
